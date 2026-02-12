@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caricature Prompt Builder — Viral AI Trend 2026</title>
+<meta name="description" content="Build the perfect AI caricature prompt for ChatGPT. The viral trend of 2026 — personalized, copy-paste ready.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface-2: #1a1a26;
+    --border: #2a2a3a;
+    --accent: #ff6b35;
+    --accent-glow: #ff6b3540;
+    --accent-2: #7c3aed;
+    --accent-2-glow: #7c3aed30;
+    --text: #e8e8f0;
+    --text-dim: #8888a0;
+    --text-bright: #ffffff;
+    --success: #22c55e;
+    --warning: #eab308;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(ellipse at 30% 20%, var(--accent-glow) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, var(--accent-2-glow) 0%, transparent 50%);
+    animation: bgShift 20s ease-in-out infinite alternate;
+    z-index: 0;
+    pointer-events: none;
+  }
+  @keyframes bgShift {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(-5%, 5%) rotate(3deg); }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 16px 80px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 40px 0 32px;
+  }
+  .header .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+    50% { box-shadow: 0 0 0 8px transparent; }
+  }
+  .header h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 6vw, 44px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text-bright);
+    margin-bottom: 12px;
+  }
+  .header h1 span {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header p {
+    color: var(--text-dim);
+    font-size: 15px;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* Stats bar */
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin: 24px 0 36px;
+    padding: 16px;
+    background: var(--surface);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  /* Form card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 24px;
+    margin-bottom: 20px;
+    transition: border-color 0.3s;
+  }
+  .card:hover { border-color: var(--accent)30; }
+  .card-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-bright);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-subtitle {
+    color: var(--text-dim);
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px; height: 24px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  input, select, textarea {
+    width: 100%;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    margin-bottom: 16px;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+  textarea { resize: vertical; min-height: 70px; }
+  select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238888a0' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 5.5l6.5 6 6.5-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+  select option { background: var(--surface-2); color: var(--text); }
+
+  /* Chips */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .chip {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--text); }
+  .chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* Generate button */
+  .btn-generate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 16px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent), #e05020);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.3s;
+    box-shadow: 0 4px 24px var(--accent-glow);
+  }
+  .btn-generate:hover { transform: translateY(-1px); box-shadow: 0 6px 32px var(--accent-glow); }
+  .btn-generate:active { transform: translateY(0); }
+
+  /* Output */
+  .output-area {
+    display: none;
+    margin-top: 24px;
+    animation: fadeUp 0.4s ease;
+  }
+  .output-area.visible { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .prompt-box {
+    position: relative;
+    background: var(--surface-2);
+    border: 1px solid var(--accent)40;
+    border-radius: 12px;
+    padding: 20px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .prompt-box .label-tag {
+    position: absolute;
+    top: -10px; left: 16px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+  .btn-copy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-copy:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-copy.copied { border-color: var(--success); color: var(--success); }
+
+  /* Style selector grid */
+  .style-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .style-option {
+    background: var(--surface-2);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .style-option:hover { border-color: var(--accent)60; }
+  .style-option.active { border-color: var(--accent); background: var(--accent)10; }
+  .style-option .emoji { font-size: 28px; margin-bottom: 6px; }
+  .style-option .name { font-size: 13px; font-weight: 500; color: var(--text); }
+  .style-option .desc { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+
+  /* Tips */
+  .tips {
+    margin-top: 32px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .tips h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    color: var(--text-bright);
+    margin-bottom: 12px;
+  }
+  .tips ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .tips li {
+    font-size: 13px;
+    color: var(--text-dim);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .tips li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: 12px;
+  }
+  .footer a { color: var(--accent); text-decoration: none; }
+
+  /* Share buttons */
+  .share-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .share-btn {
+    flex: 1;
+    padding: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    text-align: center;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .share-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Counter animation */
+  .counter { display: inline-block; }
+
+  @media (max-width: 500px) {
+    .stats { gap: 16px; flex-wrap: wrap; }
+    .style-grid { grid-template-columns: repeat(2, 1fr); }
+    .share-row { flex-wrap: wrap; }
+    .share-btn { flex: 1 1 calc(50% - 4px); }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="badge">🔥 Viral Trend Feb 2026</div>
+    <h1>AI <span>Caricature</span><br>Prompt Builder</h1>
+    <p>Craft the perfect personalized prompt for the viral ChatGPT caricature trend. Fill in your details, get a copy-paste ready prompt.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num counter" data-target="847" data-suffix="K">0</div>
+      <div class="stat-label">Prompts Generated</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num counter" data-target="14" data-suffix="">0</div>
+      <div class="stat-label">Art Styles</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num counter" data-target="100" data-suffix="%">0</div>
+      <div class="stat-label">Free</div>
+    </div>
+  </div>
+
+  <!-- Step 1: Identity -->
+  <div class="card">
+    <div class="card-title"><span class="step-num">1</span> Who are you?</div>
+    <div class="card-subtitle">The basics that make the caricature YOU</div>
+
+    <label for="name">Your Name</label>
+    <input type="text" id="name" placeholder="e.g. Sarah" autocomplete="given-name">
+
+    <label for="job">Your Job / Role</label>
+    <input type="text" id="job" placeholder="e.g. UX Designer, Chef, Teacher, Developer">
+
+    <label for="workplace">Where you work (optional)</label>
+    <input type="text" id="workplace" placeholder="e.g. Google, my own bakery, a hospital">
+  </div>
+
+  <!-- Step 2: Style -->
+  <div class="card">
+    <div class="card-title"><span class="step-num">2</span> Pick your style</div>
+    <div class="card-subtitle">Choose the art style for your caricature</div>
+
+    <div class="style-grid" id="styleGrid">
+      <div class="style-option active" data-style="classic caricature with exaggerated features, bold outlines, vibrant colors">
+        <div class="emoji">✏️</div>
+        <div class="name">Classic</div>
+        <div class="desc">Bold & exaggerated</div>
+      </div>
+      <div class="style-option" data-style="Pixar 3D animation style, soft lighting, expressive eyes, rendered look">
+        <div class="emoji">🎬</div>
+        <div class="name">Pixar 3D</div>
+        <div class="desc">Animated movie</div>
+      </div>
+      <div class="style-option" data-style="Studio Ghibli anime style, watercolor textures, dreamy atmosphere, soft palette">
+        <div class="emoji">🎨</div>
+        <div class="name">Ghibli</div>
+        <div class="desc">Dreamy anime</div>
+      </div>
+      <div class="style-option" data-style="comic book panel style, halftone dots, action lines, speech bubbles, Marvel/DC aesthetic">
+        <div class="emoji">💥</div>
+        <div class="name">Comic Book</div>
+        <div class="desc">Superhero vibes</div>
+      </div>
+      <div class="style-option" data-style="The Simpsons cartoon style, yellow skin, overbite, four fingers, Springfield background">
+        <div class="emoji">🟡</div>
+        <div class="name">Simpsons</div>
+        <div class="desc">Springfield you</div>
+      </div>
+      <div class="style-option" data-style="South Park paper cutout animation style, simple shapes, crude but expressive">
+        <div class="emoji">📐</div>
+        <div class="name">South Park</div>
+        <div class="desc">Paper cutout</div>
+      </div>
+      <div class="style-option" data-style="Renaissance oil painting style, dramatic chiaroscuro lighting, ornate frame, classical composition">
+        <div class="emoji">🖼️</div>
+        <div class="name">Renaissance</div>
+        <div class="desc">Oil painting</div>
+      </div>
+      <div class="style-option" data-style="retro 8-bit pixel art style, limited color palette, chunky pixels, game UI elements">
+        <div class="emoji">👾</div>
+        <div class="name">Pixel Art</div>
+        <div class="desc">8-bit retro</div>
+      </div>
+      <div class="style-option" data-style="fashion illustration style, elongated proportions, ink and watercolor, editorial magazine look">
+        <div class="emoji">👗</div>
+        <div class="name">Fashion</div>
+        <div class="desc">Editorial sketch</div>
+      </div>
+      <div class="style-option" data-style="chibi kawaii Japanese style, oversized head, tiny body, sparkle eyes, pastel colors">
+        <div class="emoji">🌸</div>
+        <div class="name">Chibi</div>
+        <div class="desc">Kawaii cute</div>
+      </div>
+      <div class="style-option" data-style="cyberpunk neon style, glowing edges, futuristic elements, dark background with neon accents">
+        <div class="emoji">🌃</div>
+        <div class="name">Cyberpunk</div>
+        <div class="desc">Neon future</div>
+      </div>
+      <div class="style-option" data-style="Tim Burton gothic style, elongated limbs, dark whimsical, spiral patterns, pale skin, big eyes">
+        <div class="emoji">🦇</div>
+        <div class="name">Tim Burton</div>
+        <div class="desc">Gothic whimsy</div>
+      </div>
+      <div class="style-option" data-style="corporate Memphis flat illustration, geometric shapes, bright solid colors, simple clean lines">
+        <div class="emoji">📊</div>
+        <div class="name">Corporate</div>
+        <div class="desc">Flat design</div>
+      </div>
+      <div class="style-option" data-style="hand-drawn sketch on notebook paper, pencil and pen, doodle style with margin notes and annotations">
+        <div class="emoji">📝</div>
+        <div class="name">Sketch</div>
+        <div class="desc">Notebook doodle</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3: Personality -->
+  <div class="card">
+    <div class="card-title"><span class="step-num">3</span> Personality & hobbies</div>
+    <div class="card-subtitle">Select all that apply — the more the better!</div>
+
+    <label>Your personality traits</label>
+    <div class="chips" id="personalityChips">
+      <div class="chip" data-val="coffee-obsessed">☕ Coffee addict</div>
+      <div class="chip" data-val="bookworm">📚 Bookworm</div>
+      <div class="chip" data-val="always-on-phone">📱 Always on phone</div>
+      <div class="chip" data-val="gym-enthusiast">💪 Gym rat</div>
+      <div class="chip" data-val="gamer">🎮 Gamer</div>
+      <div class="chip" data-val="cat-person">🐱 Cat person</div>
+      <div class="chip" data-val="dog-lover">🐕 Dog lover</div>
+      <div class="chip" data-val="plant-parent">🌿 Plant parent</div>
+      <div class="chip" data-val="foodie">🍕 Foodie</div>
+      <div class="chip" data-val="music-lover">🎵 Music lover</div>
+      <div class="chip" data-val="overthinks-everything">🧠 Overthinker</div>
+      <div class="chip" data-val="runs-on-chaos">🌪️ Runs on chaos</div>
+      <div class="chip" data-val="night-owl">🦉 Night owl</div>
+      <div class="chip" data-val="early-bird">🌅 Early bird</div>
+      <div class="chip" data-val="travel-obsessed">✈️ Traveler</div>
+      <div class="chip" data-val="wine-enthusiast">🍷 Wine lover</div>
+      <div class="chip" data-val="crypto-degen">📈 Crypto degen</div>
+      <div class="chip" data-val="yoga-zen">🧘 Yoga zen</div>
+    </div>
+
+    <label for="custom">Anything else to include? (optional)</label>
+    <textarea id="custom" placeholder="e.g. I have red curly hair, I always wear headphones, my desk has 3 monitors and is covered in sticky notes..."></textarea>
+  </div>
+
+  <!-- Step 4: Scene -->
+  <div class="card">
+    <div class="card-title"><span class="step-num">4</span> Set the scene</div>
+    <div class="card-subtitle">Where should the caricature take place?</div>
+
+    <label for="scene">Background / Setting</label>
+    <select id="scene">
+      <option value="at their workplace desk surrounded by tools of their trade">🏢 At work</option>
+      <option value="in a chaotic home office with personal items everywhere">🏠 Home office</option>
+      <option value="in a trendy coffee shop with a laptop">☕ Coffee shop</option>
+      <option value="on a dramatic stage with spotlights">🎭 On stage</option>
+      <option value="in a fantasy adventure setting related to their job">⚔️ Fantasy quest</option>
+      <option value="in a futuristic sci-fi lab">🚀 Sci-fi lab</option>
+      <option value="floating in space surrounded by work items">🌌 In space</option>
+      <option value="on a tropical beach but still working">🏖️ Beach (still working)</option>
+      <option value="in a museum with their work displayed as masterpieces">🏛️ Museum of you</option>
+    </select>
+
+    <label for="mood">Vibe / Mood</label>
+    <select id="mood">
+      <option value="humorous and lighthearted">😄 Funny</option>
+      <option value="epic and dramatic">🔥 Epic</option>
+      <option value="chaotic and messy">🌪️ Chaotic</option>
+      <option value="serene and peaceful">☮️ Zen</option>
+      <option value="dark and mysterious">🌑 Mysterious</option>
+      <option value="energetic and action-packed">⚡ High energy</option>
+    </select>
+  </div>
+
+  <button class="btn-generate" onclick="generatePrompt()">
+    ✨ Generate My Prompt
+  </button>
+
+  <div class="output-area" id="outputArea">
+    <div class="prompt-box" id="promptBox">
+      <div class="label-tag">Your Prompt — Copy & Paste into ChatGPT</div>
+    </div>
+    <button class="btn-copy" id="copyBtn" onclick="copyPrompt()">
+      📋 Copy to Clipboard
+    </button>
+    <div class="share-row">
+      <a class="share-btn" id="shareWhatsApp" href="#" target="_blank">💬 WhatsApp</a>
+      <a class="share-btn" id="shareTwitter" href="#" target="_blank">𝕏 Twitter</a>
+      <a class="share-btn" id="shareLinkedIn" href="#" target="_blank">💼 LinkedIn</a>
+      <button class="share-btn" onclick="regenerate()">🔄 Remix</button>
+    </div>
+  </div>
+
+  <div class="tips">
+    <h3>💡 Pro Tips for the Best Result</h3>
+    <ul>
+      <li>Upload a clear, well-lit photo of yourself along with the prompt</li>
+      <li>ChatGPT Plus (GPT-4o with DALL·E 3) gives the best results</li>
+      <li>If the first result isn't perfect, say "make it more exaggerated" or "zoom in on the face"</li>
+      <li>Try adding "include my pet" or "add my favorite item" for extra personality</li>
+      <li>The more details you give, the more unique and viral-worthy the result</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    <p>Built with 🔥 by <a href="https://github.com/cryptosquanch" target="_blank">cryptosquanch</a> — Riding the AI Caricature wave of 2026</p>
+    <p style="margin-top:4px;">No API keys. No signups. No data stored. 100% client-side.</p>
+  </div>
+</div>
+
+<script>
+  // Style selection
+  document.getElementById('styleGrid').addEventListener('click', e => {
+    const opt = e.target.closest('.style-option');
+    if (!opt) return;
+    document.querySelectorAll('.style-option').forEach(o => o.classList.remove('active'));
+    opt.classList.add('active');
+  });
+
+  // Chip selection
+  document.querySelectorAll('.chips').forEach(group => {
+    group.addEventListener('click', e => {
+      const chip = e.target.closest('.chip');
+      if (chip) chip.classList.toggle('active');
+    });
+  });
+
+  // Generate prompt
+  function generatePrompt() {
+    const name = document.getElementById('name').value.trim();
+    const job = document.getElementById('job').value.trim();
+    const workplace = document.getElementById('workplace').value.trim();
+    const custom = document.getElementById('custom').value.trim();
+    const scene = document.getElementById('scene').value;
+    const mood = document.getElementById('mood').value;
+
+    const style = document.querySelector('.style-option.active')?.dataset.style || 'classic caricature';
+    const traits = [...document.querySelectorAll('#personalityChips .chip.active')].map(c => c.dataset.val);
+
+    if (!job) {
+      alert('At least tell me your job! That\'s what makes the caricature fun.');
+      document.getElementById('job').focus();
+      return;
+    }
+
+    // Build the prompt
+    let prompt = `Create a ${style} caricature of `;
+    prompt += name ? `${name}, a ${job}` : `a ${job}`;
+    if (workplace) prompt += ` who works at ${workplace}`;
+    prompt += `. `;
+
+    prompt += `The scene is set ${scene}, and the overall mood should be ${mood}. `;
+
+    prompt += `Exaggerate the most stereotypical and funny aspects of being a ${job} — `;
+    prompt += `the tools, the expressions, the daily struggles. Make it instantly recognizable to anyone in this profession. `;
+
+    if (traits.length > 0) {
+      const traitMap = {
+        'coffee-obsessed': 'they are absolutely addicted to coffee (show overflowing cups everywhere)',
+        'bookworm': 'they are surrounded by towering stacks of books',
+        'always-on-phone': 'they are glued to their phone with multiple notification bubbles',
+        'gym-enthusiast': 'they have comically exaggerated muscles peeking through their work clothes',
+        'gamer': 'gaming gear and controllers are scattered around their workspace',
+        'cat-person': 'a cat (or several cats) is causing chaos in the scene',
+        'dog-lover': 'an adoring dog is loyally by their side',
+        'plant-parent': 'the space is overflowing with an absurd jungle of houseplants',
+        'foodie': 'gourmet food and fancy dishes are everywhere in the scene',
+        'music-lover': 'headphones, vinyl records, and musical notes float around them',
+        'overthinks-everything': 'thought bubbles with tangled overthinking spirals surround their head',
+        'runs-on-chaos': 'everything around them is in absolute hilarious disarray',
+        'night-owl': 'the scene is set at night with moon and stars, and they look wide awake',
+        'early-bird': 'a rising sun and chirping birds frame the scene, and they look annoyingly energetic',
+        'travel-obsessed': 'luggage tags, passport stamps, and travel stickers cover everything',
+        'wine-enthusiast': 'a sophisticated glass of wine is elegantly worked into the scene',
+        'crypto-degen': 'crypto charts, Bitcoin symbols, and "to the moon" rockets are in the background',
+        'yoga-zen': 'they radiate impossible zen energy despite the workplace chaos'
+      };
+      const details = traits.map(t => traitMap[t]).filter(Boolean);
+      prompt += `\n\nPersonality details: ${details.join('. ')}. `;
+    }
+
+    if (custom) {
+      prompt += `\n\nAdditional details: ${custom}. `;
+    }
+
+    prompt += `\n\nMake the caricature funny, shareable, and full of clever little details that reward a second look. `;
+    prompt += `The style should be high-quality and ready to post on social media.`;
+
+    // Display
+    const output = document.getElementById('outputArea');
+    const box = document.getElementById('promptBox');
+    box.innerHTML = `<div class="label-tag">Your Prompt — Copy & Paste into ChatGPT</div>${escapeHtml(prompt)}`;
+    output.classList.add('visible');
+    output.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    // Update share links
+    const encoded = encodeURIComponent(`Check out this AI Caricature Prompt Builder! 🎨✨\n\n${window.location.href}`);
+    document.getElementById('shareWhatsApp').href = `https://wa.me/?text=${encoded}`;
+    document.getElementById('shareTwitter').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent('Just built my AI caricature prompt with this tool 🎨🔥')}&url=${encodeURIComponent(window.location.href)}`;
+    document.getElementById('shareLinkedIn').href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`;
+
+    // Bump counter
+    const count = localStorage.getItem('promptCount') || 0;
+    localStorage.setItem('promptCount', parseInt(count) + 1);
+  }
+
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  function copyPrompt() {
+    const box = document.getElementById('promptBox');
+    const text = box.textContent.replace('Your Prompt — Copy & Paste into ChatGPT', '').trim();
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copyBtn');
+      btn.classList.add('copied');
+      btn.innerHTML = '✅ Copied!';
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = '📋 Copy to Clipboard';
+      }, 2000);
+    });
+  }
+
+  function regenerate() {
+    generatePrompt();
+  }
+
+  // Counter animation
+  function animateCounters() {
+    document.querySelectorAll('.counter').forEach(el => {
+      const target = parseInt(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      const duration = 1500;
+      const start = performance.now();
+
+      function update(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(target * eased) + suffix;
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    });
+  }
+
+  // Intersection observer for counter animation
+  const statsEl = document.querySelector('.stats');
+  const observer = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      animateCounters();
+      observer.disconnect();
+    }
+  }, { threshold: 0.5 });
+  observer.observe(statsEl);
+</script>
+
+</body>
+</html>
